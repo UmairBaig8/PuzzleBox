@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Puzzle Box — Sliding Puzzle</title>
+  <meta name="description" content="Puzzle Box — responsive sliding puzzle game for web & mobile" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b5fff" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Puzzle Box</h1>
+      <p class="subtitle">Slide the tiles to reassemble the image. Works on desktop and mobile.</p>
+    </header>
+
+    <section class="controls">
+      <div class="stats">
+        <div>Moves: <span id="moves">0</span></div>
+        <div>Time: <span id="time">00:00</span></div>
+      </div>
+      <div class="buttons">
+        <button id="shuffleBtn" class="btn">Shuffle</button>
+        <button id="resetBtn" class="btn">Reset</button>
+        <select id="imageSelect" aria-label="Choose image">
+          <option value="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80">Waves</option>
+          <option value="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200&q=80">Mountains</option>
+          <option value="https://images.unsplash.com/photo-1531177071276-6d6f2f2fb13b?w=1200&q=80">Forest</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="game-area" aria-label="Puzzle area">
+      <div id="puzzle" class="puzzle" role="grid" aria-label="Puzzle grid"></div>
+    </section>
+
+    <footer class="footer">
+      <p>Tip: Use arrow keys or tap tiles. Installable as a simple PWA.</p>
+      <p><small>Hosted with GitHub Pages — add files to your repo and enable Pages in Settings.</small></p>
+    </footer>
+  </main>
+
+  <script src="script.js" defer></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js').catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>
