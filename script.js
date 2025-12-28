@@ -43,12 +43,18 @@ function createTiles(){
 
 function setBackgroundOnTiles(){
   const url = imageUrl;
-  // background-size needs to be scaled such that the tile background corresponds
-  // We'll set background-size to (SIZE * 100)% to place each tile correctly
+  // background-size is SIZE*100% so each tile maps to a fraction of the full image.
+  // Use the tile's value (val) to pick the correct image piece, not the tile's current index.
   document.querySelectorAll('.tile').forEach((tile, i)=>{
-    const {r,c} = pos(i);
+    const val = Number(tile.dataset.val);
+    if(val === 0){
+      tile.style.backgroundImage = 'none';
+      return;
+    }
+    const {r,c} = pos(val); // use value's position in solved state
     tile.style.backgroundImage = `url('${url}')`;
-    tile.style.backgroundPosition = `${(-c)*(100/(SIZE-1))}% ${(-r)*(100/(SIZE-1))}%`;
+    // For SIZE N, positions should be 0%, 50%, 100% for N=3 => c*(100/(SIZE-1))
+    tile.style.backgroundPosition = `${c*(100/(SIZE-1))}% ${r*(100/(SIZE-1))}%`;
   });
 }
 
